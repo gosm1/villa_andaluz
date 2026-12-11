@@ -81,7 +81,19 @@ body.nogl #still{display:block}
   .title{display:none}
   .btn{padding:0 14px}
   .btn .long{display:none}
-  .spaces button{padding:0 13px;font-size:12.5px}
+}
+/* Phones: the space switcher becomes a full-width bar of three equal parts, so every label fits without scrolling. */
+@media (max-width:480px){
+  .spaces{left:calc(var(--pad) + env(safe-area-inset-left));right:calc(var(--pad) + env(safe-area-inset-right));
+    transform:none;max-width:none;overflow:hidden}
+  .spaces button{flex:1 1 0;min-width:0;padding:0 6px;font-size:12.5px;letter-spacing:0;
+    overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:380px){
+  :root{--pad:10px}
+  .btn{min-height:40px;padding:0 12px;font-size:12.5px;gap:6px}
+  .spaces{padding:4px;gap:2px}
+  .spaces button{min-height:38px;padding:0 4px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){.spin,.sharp.on{animation:none}}
 </style>
