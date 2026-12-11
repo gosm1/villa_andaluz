@@ -73,7 +73,8 @@ button{font:inherit;color:inherit;touch-action:manipulation}
   text-align:center;display:none}
 .msg p{margin-bottom:14px;color:var(--sand-dim)}
 .msg.on{display:block}
-#still{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+#still{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;display:none;
+  transform:scale(1.8);transform-origin:50% 52%}  /* the middle of the panorama reads as a normal photo */
 body.nogl #c{display:none}
 body.nogl #still{display:block}
 
@@ -173,7 +174,8 @@ function stillMode() {
   const still = $("still");
   function showStill(id) {
     const s = SPACES.find(x => x.id === id) || SPACES[0];
-    still.src = s.mob; still.alt = s.label; title.textContent = s.label;
+    still.src = s.prev; still.alt = s.label; title.textContent = s.label;     // small preview at once,
+    const big = new Image(); big.onload = () => { if (still.alt === s.label) still.src = s.mob; }; big.src = s.mob;   // then the sharp one
     nav.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === s.id)));
   }
   nav.addEventListener("click", e => { const b = e.target.closest("button"); if (b) showStill(b.dataset.id); });
@@ -222,8 +224,12 @@ function viewer() {
   function prefetchPreviews() {                             // tiny files: makes switching spaces feel instant
     if (prefetched || SAVE) return; prefetched = true;
     const go = () => SPACES.forEach(s => { const i = new Image(); i.decoding = "async"; i.src = s.prev; });
-    (window.requestIdleCallback || setTimeout)(go, 1200);
+    if ("requestIdleCallback" in window) window.requestIdleCallback(go, { timeout: 3000 });
+    else setTimeout(go, 1200);
   }
+  // Phones can drop the graphics context (app switched, memory pressure): reload to get the view back.
+  canvas.addEventListener("webglcontextlost", e => e.preventDefault());
+  canvas.addEventListener("webglcontextrestored", () => location.reload());
 
   function show(id, startLon) {
     const s = SPACES.find(x => x.id === id) || SPACES[0];
