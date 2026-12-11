@@ -43,9 +43,15 @@ cd public/tour && for f in pano/*.webp vendor/three.min.js; do echo "$f $(sha1su
 
 ## Embedding
 
-`/tour` frames this page ([src/pages/TourPage.jsx](../src/pages/TourPage.jsx)). The **Villa Andaluz** (back)
-and **Enquire** buttons `postMessage({ source: 'villa-tour', type: 'exit' | 'enquire' })` up to the React app.
-Opened on its own, they fall back to plain links. `?space=lounge&lon=120` opens a given space and direction.
+On Vercel, `/tour` is served straight from `public/tour/index.html`, because a static directory index wins over
+the SPA rewrite. In `vite dev` and `vite preview`, the React route
+([src/pages/TourPage.jsx](../src/pages/TourPage.jsx)) frames it instead. **All asset URLs in the page are
+absolute (`/tour/...`)** so both work. A relative `pano/...` resolves to `/pano/...` when the address is
+`/tour` with no trailing slash, and the tour goes blank on the live site (this happened on 2026-12-11).
+
+The **Villa Andaluz** (back) and **Enquire** buttons `postMessage({ source: 'villa-tour', type: 'exit' | 'enquire' })`
+when framed. Opened directly, as on Vercel, they are plain links to `/` and `/#contact`. `?space=lounge&lon=120`
+opens a given space and direction.
 
 ## Caching
 
