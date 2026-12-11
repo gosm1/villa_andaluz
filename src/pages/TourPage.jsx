@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-// The tour is a self-contained WebGL page in /public/tour — no build step, no
-// React. Framing it keeps that engine untouched and keeps its 1.9 MB of photos
-// off the landing page: nothing here loads until someone opens /tour.
+// The 360° tour is a self-contained WebGL page in /public/tour — no build step,
+// no React. Framing it keeps that engine untouched and keeps its panoramas off
+// the landing page: nothing here loads until someone opens /tour, and then only
+// the space being viewed (a 25-80 KB preview first, then the sharp panorama).
 export default function TourPage() {
   const navigate = useNavigate()
 

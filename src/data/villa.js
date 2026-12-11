@@ -70,12 +70,12 @@ export const villa = {
   },
 
   tour: {
-    eyebrow: 'Interactive tour',
+    eyebrow: '360° tour',
     // Split so the accent word can be set in italic serif, as in the hero.
     title: ['Walk the house before you ', 'book', ''],
-    body: 'Nine spaces, inside and out, joined door to door. Drag to look around, click a marker to step through, and switch the whole house to after dark.',
+    body: 'Stand in the pool garden, the main lounge and the small lounge, and look all the way around. Drag to turn, pinch or scroll to zoom, on a phone or a computer.',
     cta: 'Enter the tour',
-    meta: ['9 rooms', 'Day & night', 'Nothing to install'],
+    meta: ['Full 360° views', '3 spaces', 'Nothing to install'],
   },
 
   statement: {
